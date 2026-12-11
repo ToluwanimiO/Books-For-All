@@ -74,7 +74,7 @@ button:focus-visible, a:focus-visible {
   cursor: pointer;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--green); color: white; }
+.btn-primary { background: var(--green); color: white !important; }
 .btn-primary:hover { background: var(--green2); }
 .btn-yellow { background: var(--yellow); color: #243c2e; }
 .btn-outline { border-color: #8da79a; background: transparent; color: var(--green); }
@@ -90,7 +90,7 @@ button:focus-visible, a:focus-visible {
   position: absolute;
   z-index: -1;
   left: 0;
-  bottom: -5px;
+  bottom: 6px;
   width: 100%;
   height: 7px;
   background: var(--yellow);
@@ -160,17 +160,22 @@ button:focus-visible, a:focus-visible {
 .impact-card p { margin: 0 0 15px; color: var(--muted); font-size: .82rem; }
 .learn { color: var(--green); font-size: .78rem; font-weight: 700; }
 .stat-panel { position: relative; overflow: hidden; min-height: 240px; padding: 24px 22px; border-radius: 30px 30px 55px 30px; background: var(--sage); }
-.stat-panel::after { content: "✳"; position: absolute; right: 17px; bottom: 8px; color: #8baa91; font-size: 3rem; opacity: .6; }
 .stat-panel .mini { color: #ad790c; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .stat-panel h3 { margin: 12px 0; font: 600 1.45rem "Playfair Display", serif; }
 .stat-phrase { color: var(--green); font: 600 1.25rem "Playfair Display", serif; }
 .wheel-number { display: flex; align-items: center; gap: 4px; margin: 7px 0 10px; }
 .wheel-number .digit { width: 37px; height: 54px; overflow: hidden; border: 1px solid #e7dfc9; border-radius: 7px; background: #fffaf0; text-align: center; font: 700 2rem/54px "Playfair Display", serif; box-shadow: 0 3px 0 #d8cfb9; }
-.wheel-number .digit span { display: block; animation: roll .9s cubic-bezier(.2,.75,.25,1) both; }
+.wheel-number .digit:first-child span { display: block; animation: roll-one .9s cubic-bezier(.2,.75,.25,1) both; }
+.wheel-number .digit:nth-child(2) span { display: block; animation: roll .9s cubic-bezier(.2,.75,.25,1) both; }
+.wheel-number .digit:nth-child(3) span { display: block; animation: roll .9s cubic-bezier(.2,.75,.25,1) both; }
 .wheel-number .digit:nth-child(2) span { animation-delay: .1s; }
 .wheel-number .digit:nth-child(3) span { animation-delay: .2s; }
 .wheel-number .digit:nth-child(4) span { animation-delay: .3s; }
 @keyframes roll { from { transform: translateY(-540px); } to { transform: translateY(0); } }
+@keyframes roll-one {
+  from { transform: translateY(-540px); }
+  to   { transform: translateY(-54px); }
+}
 .stat-panel p { color: var(--muted); font-size: .79rem; }
 .source { font-size: .66rem !important; font-style: italic; }
 .path-step { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 16px; background: #fffdf7; font-size: .8rem; font-weight: 600; }

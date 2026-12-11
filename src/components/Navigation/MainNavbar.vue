@@ -1,6 +1,6 @@
 <template>
   <header
-    class="sticky top-0 mx-auto bg-book-cream flex h-[78px] w-full px-24 z-10 items-center justify-between gap-5 max-[650px]:h-[68px] max-[650px]:w-[min(calc(100%-32px),520px)]"
+    class="sticky top-0 mx-auto bg-book-cream flex h-[78px] w-full px-10 md:px-24 z-10 items-center justify-between gap-5 max-[650px]:h-[68px]"
   >
     <router-link :to="{ name: 'landing' }">
       <span
