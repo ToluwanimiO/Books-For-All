@@ -83,7 +83,7 @@ const submitDonation = () => {
       loading.value = false
       // Reset form
       donationList.value = []
-      selectedSchool.value = null
+      selectedSchool.value = '---'
     })
     .catch((err) => {
       loading.value = false
