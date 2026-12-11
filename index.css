@@ -165,17 +165,13 @@ button:focus-visible, a:focus-visible {
 .stat-phrase { color: var(--green); font: 600 1.25rem "Playfair Display", serif; }
 .wheel-number { display: flex; align-items: center; gap: 4px; margin: 7px 0 10px; }
 .wheel-number .digit { width: 37px; height: 54px; overflow: hidden; border: 1px solid #e7dfc9; border-radius: 7px; background: #fffaf0; text-align: center; font: 700 2rem/54px "Playfair Display", serif; box-shadow: 0 3px 0 #d8cfb9; }
-.wheel-number .digit:first-child span { display: block; animation: roll-one .9s cubic-bezier(.2,.75,.25,1) both; }
-.wheel-number .digit:nth-child(2) span { display: block; animation: roll .9s cubic-bezier(.2,.75,.25,1) both; }
-.wheel-number .digit:nth-child(3) span { display: block; animation: roll .9s cubic-bezier(.2,.75,.25,1) both; }
-.wheel-number .digit:nth-child(2) span { animation-delay: .1s; }
-.wheel-number .digit:nth-child(3) span { animation-delay: .2s; }
-.wheel-number .digit:nth-child(4) span { animation-delay: .3s; }
-@keyframes roll { from { transform: translateY(-540px); } to { transform: translateY(0); } }
-@keyframes roll-one {
-  from { transform: translateY(-540px); }
-  to   { transform: translateY(-54px); }
+.wheel-number .digit span { display: block; 
+  /* animation: roll .9s cubic-bezier(.2,.75,.25,1) both;  */
 }
+/* .wheel-number .digit:nth-child(2) span { animation-delay: .1s; }
+.wheel-number .digit:nth-child(3) span { animation-delay: .2s; }
+.wheel-number .digit:nth-child(4) span { animation-delay: .3s; } */
+/* @keyframes roll { from { transform: translateY(-540px); } to { transform: translateY(0); } } */
 .stat-panel p { color: var(--muted); font-size: .79rem; }
 .source { font-size: .66rem !important; font-style: italic; }
 .path-step { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 16px; background: #fffdf7; font-size: .8rem; font-weight: 600; }

@@ -231,28 +231,30 @@
           </div>
           <aside class="stat-panel flex flex-col justify-center">
             <div class="mini">The bigger picture</div>
-            <div class="stat-phrase pt-2">94 in</div>
+            <div class="stat-phrase pt-2">Fewer than </div>
             <div
               class="wheel-number"
               aria-label="Replace with verified statistic"
             >
               <div class="digit">
                 <span
-                  >0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span
+                  >0</span
                 >
               </div>
               <div class="digit">
                 <span
-                  >0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span
+                  >6</span
                 >
               </div>
               <div class="digit">
                 <span
-                  >0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span
+                  >%</span
                 >
               </div>
             </div>
-            <h3>children under 5 do not have 3 or more children's books at home.</h3>
+            <h3>of children
+under age 5 have 3 or more
+children’s books at home</h3>
            
             <p class="source">
               Source: UNICEF, 2022, <a class="text-blue-500! underline!" href="https://www.unicef.org/nigeria/media/7736/file/UNICEF%20Nigeria%20Cheat%20Sheet:%20Foundational%20Learning.pdf">Link</a>

@@ -3,9 +3,8 @@
   <main class="p-5 md:p-10">
     <slot />
   </main>
-  <footer v-if="pageLayout == 'AppLayoutDefault'" class="container-fluid text-center p-3">
-    <p>© 2024 Books for All. All rights reserved.</p>
-  </footer>
+  <!-- <footer v-if="pageLayout == 'AppLayoutDefault'" class="container-fluid text-center p-3">
+  </footer> -->
 </template>
 
 <script lang="ts" setup>
