@@ -3,8 +3,12 @@
     class="container-fluid sticky bg-white z-50 pb-2 top-0 text-center mb-0"
   >
     <nav class="hidden md:flex justify-between pt-3 px-10 is-align-center">
-      <router-link :to="{ name: 'landing' }">
-        <img src="@/assets/transparent-image.png" width="120px" alt="Logo" />
+      <router-link :to="{ name: 'landing' }" class="flex items-center gap-2">
+        <img src="@/assets/logo.png" width="80px" alt="Logo" />
+        <span class="text-left">
+          <h1 class="text-2xl font-bold text-green-700!">BooksForAll</h1>
+          <p class="text-sm text-gray-400!">Share Knowledge, Grow Futures</p>
+        </span>
       </router-link>
       <!-- <div class="w-full border-b-green-500 border-b-1 mx-12"></div> -->
       <div>

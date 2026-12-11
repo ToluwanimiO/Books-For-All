@@ -17,7 +17,8 @@
       <el-button class="h-100" type="primary">Find my school</el-button>
     </div>
   </div>
-  <div
+  <!-- show list of schools eden style -->
+  <!-- <div
     class="bg-green-700 p-5 text-shadow-white rounded-xl flex flex-col md:flex-row items-center justify-between gap-3 shadow-sm"
   >
     <div class="flex items-center gap-2">
@@ -44,8 +45,8 @@
       <span> Select this school</span>
       <MaterialSymbolsCheckCircleOutline />
     </el-button>
-  </div>
-  <div class="flex items-center justify-between mb-lg">
+  </div> -->
+  <!-- <div class="flex items-center justify-between mb-lg">
     <h2 class="text-2xl! my-3 font-bold">Browse by State</h2>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-4">
@@ -83,7 +84,7 @@
         <p class="text-sm text-secondary">15 Schools</p>
       </div>
     </el-button>
-  </div>
+  </div> -->
   <div class="my-3 text-center">
     <button
       class="text-primary font-label-md flex items-center justify-center gap-1 hover:underline mx-auto"
