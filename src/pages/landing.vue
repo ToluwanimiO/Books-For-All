@@ -1,403 +1,186 @@
 <template>
-  <section
-    aria-labelledby="hero-title"
-    class="flex flex-col md:flex-row h-fit max-h-[90vh] w-fit mb-10! md:mb-0!"
-  >
-    <div>
-      <p
-        class="flex w-fit px-2 py-1 items-center text-green-primary font-bold rounded-2xl bg-gray-100"
-      >
-        <MaterialSymbolsFavorite class="mr-1" />Building a community of learners
-      </p>
-      <h1 id="hero-title" class="text-5xl! md:text-6xl! font-extrabold mt-3">
-        Every Textbook Deserves
-        <span class="text-green-700">Another Student</span>
-      </h1>
-      <p class="text-lg mt-4 mb-4">
-        Donate books, and help schools build community-powered learning
-        resources
-      </p>
-      <el-button type="primary" class="p-6! hidden! md:flex!"
-        ><router-link class="flex gap-2 text-lg!" :to="{ name: 'donate' }"
-          ><MaterialSymbolsFeaturedSeasonalAndGifts />Donate Books</router-link
-        >
-      </el-button>
-      <ul class="flex p-0 gap-2 md:gap-8 mt-4">
-        <li class="flex items-center">
-          <BasilBookOpenSolid
-            class="mr-2 text-green-600 text-3xl md:text-4xl"
-          />
-          <div>
-            <div class="text-xl md:text-2xl font-bold">5000+</div>
-            Books Donated
+  <main>
+    <section class="hero relative overflow-hidden py-8 pb-12 max-[650px]:pt-2">
+      <div class="mx-auto grid min-h-[400px] w-[min(1160px,calc(100%-44px))] grid-cols-[0.92fr_1.08fr] items-center gap-10 max-[900px]:gap-[15px] max-[650px]:w-[min(calc(100%-32px),520px)] max-[650px]:grid-cols-1 max-[650px]:gap-2">
+        <div>
+          <div class="eyebrow">A little giving goes a long way</div>
+          <h1 class="hero-heading my-[15px] mb-5 max-w-[570px] font-serif text-[clamp(2.8rem,5.4vw,5rem)] font-bold leading-[0.99] tracking-[-0.055em] max-[900px]:text-[clamp(2.6rem,6vw,4rem)] max-[650px]:text-[clamp(3rem,12vw,4.3rem)]">Every child deserves a chance to <span>learn.</span></h1>
+          <p class="max-w-[440px] text-base text-[#53665d]">Your unused textbooks can find their way to schools and students who need them. Together, we can keep valuable books in use and open more doors to a brighter future.</p>
+          <div class="my-6 mb-[14px] flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="#donate">Donate Books <span class="arrow">→</span></a>
+            <a class="btn btn-outline" href="#schools">Register Your School</a>
           </div>
-        </li>
-        <li class="flex items-center">
-          <RiSchoolFill class="mr-2 text-blue-600 text-2xl md:text-4xl" />
-          <div>
-            <div class="text-xl md:text-2xl font-bold">50+</div>
-            Participating Schools
-          </div>
-        </li>
-        <li class="flex items-center">
-          <PhUsersThreeFill class="mr-2 text-yellow-600 text-5xl" />
-          <div>
-            <div class="text-xl md:text-2xl font-bold">2000+</div>
-            Students Impacted
-          </div>
-        </li>
-      </ul>
-    </div>
-    <img
-      class="md:w-[65%] h-fit"
-      src="@/assets/images/landing-hero.png"
-      alt="Hero Image"
-    />
-    <div class="text-right">
-      <el-button
-        type="primary"
-        class="p-4 w-fit md:hidden! fixed right-3 bottom-10 z-50"
-        ><router-link class="flex gap-2 text-lg!" :to="{ name: 'donate' }"
-          ><MaterialSymbolsFeaturedSeasonalAndGifts />
-          <!-- Donate Books -->
-        </router-link>
-      </el-button>
-    </div>
-  </section>
-  <section class="flex flex-wrap md:flex-nowrap! gap-10">
-    <article
-      class="flex w-full bg-[#F7F8EE] md:w-1/2 rounded-lg md:py-0 py-4 px-5 items-center"
-    >
-      <div class="flex flex-col gap-4">
-        <h6 class="text-green-800! text-sm! font-bold">FOR DONORS</h6>
-        <p class="font-bold text-2xl">Give Your Books A Second Life</p>
-        <p>
-          Donate your used textbooks and help students who can't afford to buy
-          new ones
-        </p>
-        <el-button type="primary" class="w-fit"
-          ><router-link class="flex items-center gap-2" :to="{ name: 'donate' }"
-            >Donate Now <MaterialSymbolsArrowRightAltRounded
-          /></router-link>
-        </el-button>
-      </div>
-      <img
-        src="@/assets/images/donate-books.png"
-        class="w-3/5 h-fit hidden md:block p-2"
-        alt="Donate Books Image"
-      />
-    </article>
-    <article
-      class="bg-blue-50 flex w-full md:w-1/2 rounded-lg px-5 items-center md:py-0 py-4"
-    >
-      <div class="flex flex-col gap-4">
-        <h6 class="text-blue-900! text-sm! font-bold">FOR SCHOOLS</h6>
-        <p class="font-bold text-2xl">Become A Community Book Hub</p>
-        <p>
-          Register your school to receive donations and make books available to
-          your students
-        </p>
-        <el-button type="plain" class="w-fit"
-          ><router-link
-            class="flex items-center gap-2 text-black"
-            :to="{ name: 'donate' }"
-            >Register Your School <MaterialSymbolsArrowRightAltRounded
-          /></router-link>
-        </el-button>
-      </div>
-      <a href="https://www.vecteezy.com/free-vector/learning" class="hidden"
-        >Learning Vectors by Vecteezy</a
-      >
-      <img
-        src="@/assets/images/school-building.png"
-        class="w-3/5 hidden md:block p-5"
-        alt="School Image"
-      />
-      <!-- <img src="@/assets/images/school.png" alt="School Image" /> -->
-    </article>
-  </section>
-  <section>
-    <h4 class="text-center mt-5 mb-4 text-2xl! font-bold">How It Works</h4>
-    <ol
-      class="flex flex-col md:flex-row justify-content-between gap-8 md:gap-4 [&_h6]:text-base! [&_h6]:font-bold [&_p]:text-gray-700!"
-    >
-      <li class="md:flex-1">
-        <article class="flex gap-2">
-          <div class="number">1</div>
-          <img
-            src="@/assets/images/school-building.png"
-            class="w-24 h-24"
-            alt="School building representing school verification"
-          />
-          <div>
-            <h6>School Verification</h6>
-            <p>
-              Schools register and upon verification are listed on the platform
-            </p>
-          </div>
-        </article>
-      </li>
-      <li class="md:flex-1">
-        <article class="flex gap-2">
-          <div class="number">2</div>
-          <img
-            src="@/assets/images/book-stack.jpg"
-            class="w-24 h-24 rounded-full"
-            alt="Books representing donation process"
-          />
-          <div>
-            <h6>Donate Books</h6>
-            <p>
-              Individuals or organizations donate used textbooks and drop off at
-              verified schools
-            </p>
-          </div>
-        </article>
-      </li>
-      <li class="md:flex-1">
-        <article class="flex gap-2">
-          <div class="number">3</div>
-          <img
-            src="@/assets/images/computer.jpg"
-            class="w-24 h-24"
-            alt="Computer system representing inventory update process"
-          />
-          <div>
-            <h6>Inventory Update</h6>
-            <p>Schools catalog and list books on the platform</p>
-          </div>
-        </article>
-      </li>
-      <li class="md:flex-1">
-        <article class="flex gap-2">
-          <div class="number">4</div>
-          <img
-            src="@/assets/images/reading-book.jpg"
-            class="w-24 h-24 rounded-full"
-            alt="Student accessing books through borrowing system"
-          />
-          <div>
-            <h6>Students Borrow</h6>
-            <p>
-              Students can access the books they need from their school's book
-              hub.
-            </p>
-          </div>
-        </article>
-      </li>
-    </ol>
-  </section>
-  <div class="flex flex-col md:flex-row gap-2 md:gap-5 mt-12 justify-between">
-    <section>
-      <div class="flex justify-between">
-        <h4 class="text-2xl! font-bold mb-5!">Registered Schools</h4>
-        <el-button type="plain" class="md:hidden!"
-          ><router-link :to="{ name: 'donate' }">View all</router-link>
-        </el-button>
-      </div>
-      <div
-        class="flex flex-col md:flex-row gap-8 md:gap-4 justify-content-between"
-      >
-        <article
-          class="p-5 pb-24 shadow-md rounded-xl border border-gray-100 flex-1 relative"
-        >
-          <span
-            class="rounded-xl absolute top-4 right-4 bg-green-600 text-white px-1.5 py-1 text-xs"
-            >Active</span
-          >
-          <h4 class="text-xl! font-bold">
-            <span
-              class="rounded-full bg-yellow-100 mb-2 flex items-center justify-center p-7 h-10 w-10"
-              >G</span
-            >
-            Greenwood High School
-          </h4>
-          <p class="my-1">Joined since</p>
-          <p><strong>500+</strong> Books Received</p>
-          <el-button type="plain" class="p-4 absolute left-5 right-5 bottom-3"
-            ><router-link
-              class="flex items-center gap-2 text-black"
-              :to="{ name: 'donate' }"
-              >Donate to School <MaterialSymbolsArrowRightAltRounded
-            /></router-link>
-          </el-button>
-        </article>
-        <article
-          class="p-5 pb-24 shadow-md rounded-xl border border-gray-100 flex-1 relative"
-        >
-          <span
-            class="rounded-xl absolute top-4 right-4 bg-green-600 text-white px-1.5 py-1 text-xs"
-            >Active</span
-          >
-          <h4 class="text-xl! font-bold">
-            <span
-              class="rounded-full bg-pink-100 mb-2 flex items-center justify-center p-7 h-10 w-10"
-              >R</span
-            >
-            Riverside Academy
-          </h4>
-          <p class="my-1">Joined since</p>
-          <p><strong>300+</strong> Books Received</p>
-          <el-button type="plain" class="p-4 absolute left-5 right-5 bottom-3"
-            ><router-link
-              class="flex items-center gap-2 text-black"
-              :to="{ name: 'donate' }"
-              >Donate to School <MaterialSymbolsArrowRightAltRounded
-            /></router-link>
-          </el-button>
-        </article>
-        <article
-          class="p-5 pb-24 shadow-md rounded-xl border border-gray-100 flex-1 relative"
-        >
-          <span
-            class="rounded-xl absolute top-4 right-4 bg-green-600 text-white px-1.5 py-1 text-xs"
-            >Active</span
-          >
-          <h4 class="text-xl! font-bold">
-            <span
-              class="rounded-full bg-purple-100 mb-2 flex items-center justify-center p-7 h-10 w-10"
-              >H</span
-            >
-            Hilltop Secondary School
-          </h4>
-          <p class="my-1">Joined since</p>
-          <p><strong>300+</strong> Books Received</p>
-          <el-button type="plain" class="p-4 absolute left-5 right-5 bottom-3"
-            ><router-link
-              class="flex items-center gap-2 text-black"
-              :to="{ name: 'donate' }"
-              >Donate to School <MaterialSymbolsArrowRightAltRounded
-            /></router-link>
-          </el-button>
-        </article>
-        <article
-          class="p-5 pb-24 shadow-md rounded-xl border border-gray-100 flex-1 relative"
-        >
-          <span
-            class="rounded-xl absolute top-4 right-4 bg-green-600 text-white px-1.5 py-1 text-xs"
-            >Active</span
-          >
-          <h4 class="text-xl! font-bold">
-            <span
-              class="rounded-full bg-teal-100 mb-2 flex items-center justify-center p-7 h-10 w-10"
-              >G</span
-            >
-            Greenwood High School
-          </h4>
-          <p class="my-1">Joined since</p>
-          <p><strong>500+</strong> Books Received</p>
-          <el-button type="plain" class="p-4 absolute left-5 right-5 bottom-3"
-            ><router-link
-              class="flex items-center gap-2 text-black"
-              :to="{ name: 'donate' }"
-              >Donate to School <MaterialSymbolsArrowRightAltRounded
-            /></router-link>
-          </el-button>
-        </article>
-      </div>
-      <div class="text-center">
-        <el-button
-          type="plain"
-          class="hidden! md:inline! p-4 text-green-600! mt-4"
-          ><router-link class="flex items-center gap-2" :to="{ name: 'donate' }"
-            >See All Schools <MaterialSymbolsArrowRightAltRounded
-          /></router-link>
-        </el-button>
+          <a class="text-link text-[0.82rem] font-semibold underline underline-offset-4" href="#how">See how it works ↓</a>
+        </div>
+        <div class="hero-art relative grid min-h-[390px] place-items-center max-[650px]:min-h-[300px]">
+          <div class="blob yellow"></div><div class="blob teal"></div>
+          <div class="hero-photo absolute inset-[10px_5%_10px_7%] overflow-hidden"><img src="@/assets/images/child-learning.jpg" alt="Child writing" /></div>
+          <div class="float-note">One book can open a world of possibility.</div>
+          <span class="dot one"></span><span class="dot two"></span><div class="hero-scribble">✳</div>
+        </div>
       </div>
     </section>
-    <section
-      class="mt-2 md:mt-0 bg-green-900 md:w-[320px] text-white [&_p]:text-white! [&_strong]:text-lg [&_article]:flex [&_article]:items-cente p-10 rounded-2xl"
-    >
-      <h4 class="text-white! text-2xl! font-bold">Our Impact</h4>
-      <p class="text-wrap">
-        Together, we are creating opportunities through books.
-      </p>
-      <ul class="flex flex-col gap-5 mt-3">
-        <li>
-          <article>
-            <GameIconsOpenBook class="text-4xl mr-1 text-green-300" />
-            <p><strong class="text-xl!">5,000+ </strong><br />Books Shared</p>
-          </article>
-        </li>
-        <li>
-          <article>
-            <IconParkSolidSchool class="text-4xl mr-1 text-blue-300" />
-            <p><strong class="text-xl!">50+ </strong><br />Schools</p>
-          </article>
-        </li>
-        <li>
-          <article>
-            <MaterialSymbolsFavorite class="text-4xl mr-1 text-red-400" />
-            <p><strong class="text-xl!">100+ </strong><br />Generous Donors</p>
-          </article>
-        </li>
-      </ul>
-    </section>
-  </div>
-  <section
-    class="md:flex justify-around align-items-center mt-2 md:mt-5 rounded-xl p-8 md:px-0 bg-emerald-950 [&_p]:text-white! text-white"
-  >
-    <div class="flex">
-      <PhBooksFill class="text-5xl hidden md:block mr-1" />
-      <!-- <img src="../assets/join-us.png" alt="Join Us Image" /> -->
-      <div>
-        <h2 class="text-xl! md:text-3xl! text-white!">
-          Ready to make textbooks accessible for every student?
-        </h2>
-        <p class="hidden md:block">
-          Your books can open doors to a brighter future
-        </p>
+    <section class="promise border-y border-[#e9e4d6] bg-[linear-gradient(120deg,#f3f5e9_0%,#fbf8ef_58%,#f8f1de_100%)] py-[55px] pb-[68px] max-[650px]:py-[45px]">
+      <div class="mx-auto w-[min(1160px,calc(100%-44px))] max-[650px]:w-[min(calc(100%-32px),520px)]">
+        <div class="mb-7 flex items-end justify-between gap-[30px] max-[650px]:block">
+          <div><div class="eyebrow">Small actions. Lasting change.</div><h2 class="section-title max-w-[600px]">A book can travel further than you think.</h2></div>
+          <p class="section-intro max-w-[650px] text-[#53665d]">When you give a textbook, you're not just passing on a book — you're passing on opportunity.</p>
+        </div>
+        <div class="grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[650px]:gap-2">
+          <article class="benefit"><div class="iconbox">📚</div><h3>Give Books a Second Life</h3><p>Turn unused textbooks into valuable resources for schools and students.</p></article>
+          <article class="benefit"><div class="iconbox">🏫</div><h3>Support Schools</h3><p>Help schools access textbooks that support their curriculum and students.</p></article>
+          <article class="benefit"><div class="iconbox">🤲</div><h3>Make Learning More Accessible</h3><p>More books mean more opportunities for every child to learn and grow.</p></article>
+          <article class="benefit"><div class="iconbox">♻️</div><h3>Keep Useful Books in Circulation</h3><p>Extend the life of good books and reduce unnecessary waste.</p></article>
+        </div>
       </div>
+    </section>
+    <section class="mission mx-auto grid w-[min(1160px,calc(100%-44px))] grid-cols-2 items-center gap-[70px] py-[78px] max-[650px]:w-[min(calc(100%-32px),520px)] max-[650px]:grid-cols-1 max-[650px]:gap-[25px] max-[650px]:py-[55px]" id="mission">
+      <div class="photo-collage relative min-h-[380px] max-[650px]:order-2 max-[650px]:min-h-[315px]">
+        <div class="shape-dot"></div><div class="shape-splash"></div>
+        <div class="collage-main absolute left-[8%] top-[22px] h-[320px] w-[75%] overflow-hidden"><img src="@/assets/images/possibilities.jpg" alt="Child with a stack of books" /></div>
+        <div class="circle-photo one"><img src="@/assets/images/happy-children.jpg" alt="Children smiling" /></div>
+        <div class="circle-photo two"><img src="@/assets/images/library.jpg" alt="Library shelves with books" /></div>
+      </div>
+      <div class="mission-copy max-[650px]:order-1">
+        <div class="eyebrow">Our mission</div>
+        <h2 class="section-title">A future should never be limited by a lack of books.</h2>
+        <p>Textbooks help learners practise, discover new possibilities, and build the skills they need for a brighter future. They also give teachers resources to create more engaging learning experiences, even when budgets are limited.</p>
+        <p>BookCircle connects unused textbooks in homes with schools that need them. We make it simpler for people to donate, for schools to request, and for useful books to reach the learners who need them most.</p>
+        <div class="mission-quote">“The knowledge inside a book shouldn't stop with its first reader.”</div>
+        <a class="btn btn-primary" href="#who">Get to know us <span class="arrow">→</span></a>
+      </div>
+    </section>
+    <section class="impact bg-[#fffdf8] py-16 pb-[76px] max-[650px]:py-[50px]" id="impact">
+      <div class="mx-auto w-[min(1160px,calc(100%-44px))] max-[650px]:w-[min(calc(100%-32px),520px)]">
+        <div class="impact-top mb-7 flex items-end justify-between gap-[25px] max-[650px]:block"><div><div class="eyebrow">Real impact, shared together</div><h2 class="section-title">The difference we can make together.</h2><p class="section-intro">More books. More opportunities. A stronger future for every learner.</p></div></div>
+        <div class="impact-layout grid grid-cols-[1fr_260px] gap-5 max-[900px]:grid-cols-1">
+          <div class="impact-cards grid grid-cols-3 gap-4 max-[650px]:grid-cols-2">
+            <article class="impact-card"><img src="@/assets/images/technical-drawing.jpg" alt="Technical Drawing Student" /><div class="impact-card-body"><h3>Books recirculated</h3><p>Textbooks given a second life through our network.</p><a class="learn" href="#how">Learn more →</a></div></article>
+            <article class="impact-card"><img src="@/assets/images/classroom.jpg" alt="Students in class" /><div class="impact-card-body"><h3>Schools supported</h3><p>Schools connected with available learning resources.</p><a class="learn" href="#schools">Learn more →</a></div></article>
+            <article class="impact-card max-[650px]:col-span-2"><img src="@/assets/images/text-books.jpg" alt="A collection of books" /><div class="impact-card-body"><h3>Donors giving books another life</h3><p>People choosing to turn unused books into opportunity.</p><a class="learn" href="#donate">Learn more →</a></div></article>
+          </div>
+          <aside class="stat-panel flex flex-col justify-center"><div class="mini">The bigger picture</div><div class="stat-phrase">1 in</div>
+            <div class="wheel-number" aria-label="Replace with verified statistic"><div class="digit"><span>0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></div><div class="digit"><span>0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></div><div class="digit"><span>0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9</span></div></div>
+            <h3>children don't have access to the books they need to learn.</h3><p>Use a verified statistic relevant to the population and issue your organisation serves. Replace this placeholder before publishing.</p><p class="source">Source: Add the report, year, population, and link for the verified statistic.</p>
+          </aside>
+        </div>
+        <div class="eyebrow mt-[26px]">Our community's growing impact</div>
+        <div class="mt-3 grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[650px]:gap-2">
+          <article class="benefit"><div class="iconbox">🏫</div><h3><span class="count" data-target="0">0</span> schools</h3><p>Schools registered on the platform.</p></article>
+          <article class="benefit"><div class="iconbox">👥</div><h3><span class="count" data-target="0">0</span> donors</h3><p>People choosing to pass knowledge on.</p></article>
+          <article class="benefit"><div class="iconbox">💛</div><h3><span class="count" data-target="0">0</span> donations</h3><p>Contributions recorded by the platform.</p></article>
+          <article class="benefit"><div class="iconbox">📖</div><h3><span class="count" data-target="0">0</span> books</h3><p>Textbooks donated and recorded.</p></article>
+        </div>
+        <p class="mt-3 text-[0.72rem] text-[#53665d]">Impact figures are set to zero placeholders. Connect these counters to verified platform data before launch.</p>
+      </div>
+    </section>
+    <section class="who mx-auto w-[min(1160px,calc(100%-44px))] py-20 max-[650px]:w-[min(calc(100%-32px),520px)] max-[650px]:py-[55px]" id="who">
+      <div class="who-grid grid grid-cols-2 items-center gap-[50px] max-[650px]:grid-cols-1 max-[650px]:gap-[25px]">
+        <div class="who-copy"><div class="eyebrow">Who we are</div><h2 class="section-title">We believe a book should never stop being useful.</h2><p>We are building a community that helps good textbooks find new readers. By connecting homes with schools, we can make better use of the books already around us and help more learners access the resources they need.</p>
+          <div class="three-in-one mt-6 flex flex-wrap gap-2.5"><span class="pill">🏡 Declutter your home</span><span class="pill">📚 Empower a learner</span><span class="pill">🌱 Reduce waste</span></div>
+          <p>One thoughtful act can do three good things: free up space, support education, and keep useful books in circulation.</p><a class="btn btn-primary" href="#donate">Be part of the change <span class="arrow">→</span></a>
+        </div>
+        <div class="path-visual relative p-5 px-2.5"><div class="path-line grid grid-cols-2 gap-[15px] max-[650px]:gap-[9px]">
+          <div class="path-step"> <span>🏠</span>From homes and communities</div><div class="path-step"><span>📗</span>Through BookCircle</div><div class="path-step"><span>🌱</span>Useful books stay in use</div><div class="path-step"><span>🏫</span>To schools and learners</div>
+        </div></div></div>
+    </section>
+    <section class="audience mx-auto w-[min(1160px,calc(100%-44px))] pb-[76px] pt-2.5 max-[650px]:w-[min(calc(100%-32px),520px)] max-[650px]:pb-[50px]">
+      <div class="audience-grid grid gap-5">
+        <article class="audience-card donor" id="donors"><div class="audience-photo"><img src="@/assets/images/donors.jpg" alt="Donor holding books" /></div><div><div class="eyebrow">For donors</div><h3>Your bookshelf could be someone's breakthrough.</h3><p>Clear your space, contribute to education, and extend the life of valuable books.</p><ul class="checklist"><li>Declutter your home</li><li>Make a real contribution to education</li><li>Keep valuable books in use</li></ul><a class="btn btn-primary btn-small" href="#donate">Become a Donor →</a></div></article>
+        <article class="audience-card school" id="schools"><div class="audience-photo"><img src="@/assets/images/schools.jpg" alt="Students learning together" /></div><div><div class="eyebrow">For schools</div><h3>More books. More room to grow.</h3><p>Tell us what your students need and help your school connect with available textbooks.</p><ul class="checklist"><li>Request subject-specific textbooks</li><li>Access donated resources</li><li>Support your teachers</li></ul><a class="btn btn-primary btn-small" href="#register-school">Register a School →</a></div></article>
+      </div>
+    </section>
+    <section class="how bg-[#f2f5eb] py-[65px] pb-20 text-center" id="how"><div class="mx-auto w-[min(1160px,calc(100%-44px))] max-[650px]:w-[min(calc(100%-32px),520px)]"><div class="eyebrow">Simple steps, a bigger impact</div><h2 class="section-title">How it works</h2><p class="section-intro mx-auto">A simple process that helps books travel from your hands to a student's.</p>
+      <div class="steps mt-[42px] grid grid-cols-4 gap-[18px] text-left max-[650px]:grid-cols-2 max-[650px]:gap-x-2.5 max-[650px]:gap-y-7">
+        <article class="step"><div class="step-icon">👤</div><h3>1. Sign up</h3><p>Donors and schools create accounts and provide their details.</p></article>
+        <article class="step"><div class="step-icon">📚</div><h3>2. List or request books</h3><p>Donors share book details; schools share their needs.</p></article>
+        <article class="step"><div class="step-icon">🤝</div><h3>3. Match and coordinate</h3><p>Suitable books are identified and collection or delivery is coordinated.</p></article>
+        <article class="step"><div class="step-icon">🏫</div><h3>4. Put books back to work</h3><p>Books reach schools, where they support teachers and students.</p></article>
+      </div>
+    </div></section>
+    <section class="cta-band relative overflow-hidden bg-[#124c39] py-[30px] text-white" id="donate"><div class="cta-inner mx-auto grid w-[min(1160px,calc(100%-44px))] grid-cols-[0.8fr_1.2fr_0.9fr] items-center gap-[25px] max-[900px]:grid-cols-[0.6fr_1.4fr] max-[650px]:w-[min(calc(100%-32px),520px)] max-[650px]:grid-cols-1 max-[650px]:gap-[18px]">
+      <div class="cta-image h-40 overflow-hidden"><img src="@/assets/images/learning-child.jpg" alt="Child learning in school" /></div>
+      <div><div class="eyebrow" style="color: #ffcf57">Together, we can do more</div><h2>Let's help knowledge travel further.</h2><p class="text-[0.86rem] text-[#dce9df]">More books. More opportunities. A brighter future for more learners.</p></div>
+      <div class="cta-buttons flex flex-wrap gap-2.5 max-[900px]:col-start-2 max-[650px]:col-auto"><a class="btn btn-yellow" href="#donor-signup">Donate Books →</a><a class="btn btn-outline" href="#register-school">Register a School →</a></div>
+    </div></section>
+  </main>
+  <footer class="footer mx-auto w-[min(1160px,calc(100%-44px))] py-[27px] pb-[15px] max-[650px]:w-[min(calc(100%-32px),520px)]">
+    <div class="footer-top flex items-center justify-between gap-5 border-b border-[#e8e5da] pb-5 max-[650px]:items-start max-[650px]:flex-col"><a class="brand flex items-center gap-2.5 font-serif text-[1.35rem] font-bold leading-none" href="#home"><span class="brand-mark grid h-[39px] w-[39px] place-items-center rounded-[14px_14px_14px_5px] bg-[#f8c84b] text-2xl text-[#124c39]">◧</span><span>BookCircle<small class="mt-[5px] block font-sans text-[0.55rem] font-medium text-[#53665d]">Share Knowledge. Grow Futures.</small></span></a>
+      <nav class="footer-links flex flex-wrap gap-[18px] text-[0.75rem] text-[#53665d] max-[650px]:gap-3"><a href="#how">How It Works</a><a href="#schools">For Schools</a><a href="#donors">For Donors</a><a href="#impact">Our Impact</a><a href="mailto:you@example.com">Contact: you@example.com</a></nav>
     </div>
-    <div class="gap-3 mt-3 md:mt-0 flex items-center">
-      <el-button type="primary" class="md:p-4"
-        ><router-link :to="{ name: 'donate' }">Donate Books</router-link>
-      </el-button>
-      <el-button type="plain" class="md:p-4 ml-0"
-        ><router-link :to="{ name: 'donate' }"
-          >Register Your School</router-link
-        >
-      </el-button>
-    </div>
-  </section>
+    <div class="footer-bottom flex justify-between gap-5 pt-[15px] text-[0.7rem] text-[#53665d] max-[650px]:items-start max-[650px]:flex-col"><span>© 2026 BookCircle. Share knowledge, grow futures.</span><span>Privacy Policy · Terms of Use</span><span class="footer-note">A good book can go further. Help it get there. ♡</span></div>
+  </footer>
 </template>
 
 <script setup lang="ts">
-defineOptions({
-  name: 'LandingPage',
+import { onMounted, onUnmounted } from 'vue'
+let menu: HTMLButtonElement | null = null
+let nav: HTMLElement | null = null
+let countObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  menu = document.getElementById('menu') as HTMLButtonElement | null
+  nav = document.getElementById('navlinks')
+
+  const toggleMenu = () => {
+    if (!menu || !nav) return
+    const open = nav.classList.toggle('open')
+    menu.setAttribute('aria-expanded', String(open))
+    menu.textContent = open ? '×' : '☰'
+  }
+
+  menu?.addEventListener('click', toggleMenu)
+
+  const closeMenu = () => {
+    if (!menu || !nav) return
+    nav.classList.remove('open')
+    menu.setAttribute('aria-expanded', 'false')
+    menu.textContent = '☰'
+  }
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu)
+  })
+
+  // Counters intentionally start at zero. Replace data-target values with verified figures or populate them from your backend.
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+  const counters = document.querySelectorAll<HTMLElement>('.count')
+
+  countObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        const el = entry.target as HTMLElement
+        countObserver?.unobserve(el)
+        const target = Number(el.dataset.target || 0)
+
+        if (reduceMotion) {
+          el.textContent = target.toLocaleString()
+          return
+        }
+
+        const start = performance.now()
+        const duration = 1100
+
+        function tick(now: number) {
+          const progress = Math.min((now - start) / duration, 1)
+          el.textContent = Math.floor(
+            target * (1 - Math.pow(1 - progress, 3))
+          ).toLocaleString()
+          if (progress < 1) requestAnimationFrame(tick)
+        }
+
+        requestAnimationFrame(tick)
+      })
+    },
+    { threshold: 0.5 }
+  )
+
+  counters.forEach((el) => countObserver?.observe(el))
 })
-import MaterialSymbolsFavorite from '~icons/material-symbols/favorite'
-import MaterialSymbolsFeaturedSeasonalAndGifts from '~icons/material-symbols/featured-seasonal-and-gifts'
-import BasilBookOpenSolid from '~icons/basil/book-open-solid'
-import RiSchoolFill from '~icons/ri/school-fill'
-import PhUsersThreeFill from '~icons/ph/users-three-fill'
-import PhBooksFill from '~icons/ph/books-fill'
-import GameIconsOpenBook from '~icons/game-icons/open-book'
-import IconParkSolidSchool from '~icons/icon-park-solid/school'
-import MaterialSymbolsArrowRightAltRounded from '~icons/material-symbols/arrow-right-alt-rounded'
+
+onUnmounted(() => {
+  countObserver?.disconnect()
+})
 </script>
-<style lang="scss" scoped>
-.btn-basic {
-  border: 1px solid #d1d1d6;
-  border-radius: 8px;
-  padding: 10px 16px;
-  cursor: pointer;
-  color: white;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.number {
-  border-radius: 50%;
-  color: white;
-  background-color: rgb(9, 95, 9);
-  min-width: 30px;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: 700;
-}
-</style>
