@@ -1,13 +1,29 @@
 <template>
+   <header
+      class="mx-auto bg-book-cream flex h-[78px] w-full px-10 md:px-24 z-10 items-center justify-between gap-5 max-[650px]:h-[68px]"
+    >
+      <router-link :to="{ name: 'landing' }">
+        <span
+          class="brand flex items-center gap-2.5 font-serif text-[1.35rem] font-bold leading-none"
+          aria-label="BookCircle home"
+        >
+          <span
+            class="brand-mark grid h-[39px] w-[39px] place-items-center rounded-[14px_14px_14px_5px] bg-[#f8c84b] text-2xl text-[#124c39]"
+            >◧</span
+          >
+          <span
+            >BookCircle<small
+              class="mt-[5px] block font-sans text-[0.55rem] font-medium text-[#53665d]"
+              >Share Knowledge. Grow Futures.</small
+            ></span
+          >
+        </span>
+      </router-link>
+    </header>
   <div class="gh-container flex justify-center">
     <div class="gh-container--form">
       <div class="gh-container--form__header">
-        <div class="logo">
-          <router-link :to="{ name: 'landing' }">
-            <img src="@/assets/transparent-image.png" class="my-12" alt="Logo" />
-          </router-link>
-        </div>
-        <h2 class="header">Log in to your account</h2>
+        <h2 class="header font-display! md:mt-10!">LOG INTO YOUR ACCOUNT</h2>
       </div>
       <div class="gh-container--form__content">
         <el-form
@@ -37,6 +53,7 @@
           </p>
           <el-button
             type="primary"
+            class="text-black!"
             :loading="loading"
             :disabled="disableLogin"
             @click="login(loginForm)"

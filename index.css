@@ -1,5 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Oswald:wght@200..700&display=swap");
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 
 @theme {
   --color-book-green: #124c39;
@@ -15,6 +15,7 @@
   --color-book-teal: #75c4b1;
   --font-sans: "DM Sans", sans-serif;
   --font-serif: "Playfair Display", serif;
+  --font-display: "Oswald", sans-serif;
 }
 
 :root {
