@@ -20,10 +20,10 @@
         </span>
       </router-link>
     </header>
-  <div class="gh-container flex justify-center">
+  <div class="gh-container flex justify-center mt-14">
     <div class="gh-container--form">
       <div class="gh-container--form__header">
-        <h2 class="header font-display! md:mt-10!">LOG INTO YOUR ACCOUNT</h2>
+        <h2 class="header font-display!">LOG INTO YOUR ACCOUNT</h2>
       </div>
       <div class="gh-container--form__content">
         <el-form
