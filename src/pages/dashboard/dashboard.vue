@@ -1,6 +1,8 @@
 <template>
-  <page-header title="Dashboard" />
-  <el-row :gutter="15">
+  <page-header :title="'Welcome, ' + welcomeName" />
+  <eden-content-empty v-if="user.role=='school'" :text="'No donation history'"/>
+  <div v-else>
+    <el-row :gutter="15">
     <el-col :md="12">
       <eden-container class="text-center p-10">
         <div class="page-stat">
@@ -110,6 +112,7 @@
       </eden-container>
     </el-col>
   </el-row>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -143,16 +146,14 @@ const reportViolation = () => {
 const onboarding = computed(() => authStore.onboarding)
 const user = computed(() => authStore.authProfile)
 
-const fullName = computed(() => {
+const welcomeName = computed(() => {
   console.log(user)
-  if (user.value.first_name == null) {
-    return ''
+  if (user.value.role == 'school') {
+    return user.value.school_name
   }
-  let fname =
-    user.value.first_name && user.value.first_name != null
-      ? user.value.first_name
-      : ''
-  return fname
+  else{
+    return user.value.first_name
+  }
 })
 
 const companyProfile = computed(() => authStore.companyProfile)

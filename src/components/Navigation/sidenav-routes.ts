@@ -26,7 +26,7 @@ export const navRoutes = (): NavItem[] => {
       icon: "eden-icon-users",
       label: "Partner Schools",
       name: "partner-schools",
-      access: all.concat(["all"]),
+      access: ["donor","all"],
       active: true,
     },
     {
@@ -57,13 +57,13 @@ export const navRoutes = (): NavItem[] => {
     //   access: stewards.concat(["superadmin", "admin"]),
     //   active: true,
     // },
-    {
-      icon: "eden-icon-alert-circle",
-      label: "Report Violation",
-      name: "report-violation",
-      access: all,
-      active: true,
-    },
+    // {
+    //   icon: "eden-icon-alert-circle",
+    //   label: "Report Violation",
+    //   name: "report-violation",
+    //   access: all,
+    //   active: true,
+    // },
     {
       icon: "eden-icon-settings",
       label: "Settings",

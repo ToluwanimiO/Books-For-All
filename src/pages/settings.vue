@@ -16,9 +16,9 @@
                 >Company Information
                 <span class="dot" v-if="!isCompanyProfileFilled"></span
               ></el-menu-item> -->
-              <el-menu-item index="3" @click="active = 'password'"
+              <!-- <el-menu-item index="3" @click="active = 'password'"
                 >Password</el-menu-item
-              >
+              > -->
             </el-menu-item-group>
           </el-menu>
         </el-aside>

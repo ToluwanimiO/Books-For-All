@@ -1,20 +1,20 @@
 <template>
-  <div class="settings__details" id="profile-details">
+  <div id="profile-details" class="settings__details">
     <el-header class="d-block" :height="'70px'">
       <p class="text-bold">Profile details</p>
       <p class="smaller-text mt-1">This field is for information about you.</p>
     </el-header>
 
-    <el-form :model="form" label-position="top" ref="form_profile" :rules="rules">
+    <el-form ref="form_profile" :model="form" label-position="top" :rules="rules">
       <el-row :gutter="20">
         <el-col :md="12">
           <el-form-item label="First name" prop="first_name">
-            <el-input type="text" v-model="form.first_name"></el-input>
+            <el-input v-model="form.first_name" type="text"></el-input>
           </el-form-item>
         </el-col>
         <el-col :md="12">
           <el-form-item label="Last name" prop="last_name">
-            <el-input type="text" v-model="form.last_name"></el-input>
+            <el-input v-model="form.last_name" type="text"></el-input>
           </el-form-item>
         </el-col>
       </el-row>
@@ -22,20 +22,29 @@
       <el-row :gutter="20">
         <el-col :md="12">
           <el-form-item label="Email address" prop="email">
-            <el-input type="text" :readonly="true" v-model="form.email" />
+            <el-input v-model="form.email" type="text" disabled :readonly="true" />
           </el-form-item>
         </el-col>
         <el-col :md="12">
-          <el-form-item placeholder="e.g Chief Executive Officer" label="Your role" prop="company_role">
-            <el-select class="styled-select" v-model="form.company_role" filterable allow-create>
-              <el-option v-for="(role, index) in allRoles" :key="index" :label="role" :value="role">
-              </el-option>
-            </el-select>
+           <el-form-item label="Phone number" prop="phone_no">
+            <el-input v-model="form.phone_no" type="text" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row v-if="form.role === 'school'" :gutter="20">
+        <el-col :md="12">
+          <el-form-item label="School Name" prop="school_name">
+            <el-input v-model="form.school_name" type="text" />
+          </el-form-item>
+        </el-col>
+        <el-col :md="12">
+           <el-form-item label="School Address" prop="school_address">
+            <el-input v-model="form.school_address" type="text"  />
           </el-form-item>
         </el-col>
       </el-row>
       <div class="actions">
-        <el-button type="primary" :loading="updating" @click="updateProfile" :disabled="disableSave">Save changes
+        <el-button type="primary" class="text-black!" :loading="updating" :disabled="disableSave" @click="updateProfile">Save changes
         </el-button>
       </div>
     </el-form>
@@ -49,7 +58,7 @@ import useImage from "@/composables/image";
 import { useAuthStore } from "../../store/auth";
 
 const store = useAuthStore();
-const { getImage, getCountryFlag } = useImage();
+const { getCountryFlag } = useImage();
 
 export default {
   name: "ProfileInformation",
@@ -60,7 +69,10 @@ export default {
         first_name: "",
         last_name: "",
         email: "",
-        company_role: "",
+        role: "",
+        phone_no: "",
+        school_name: "",
+        school_address: "",
       },
       loading: false,
       reloading: false,
@@ -83,91 +95,7 @@ export default {
           },
         ],
       },
-      allRoles: [
-        "Accountant",
-        "Administrative officer",
-        "Architect",
-        "Analyst",
-        "Artist",
-        "Baker",
-        "Banker",
-        "Beautician",
-        "Broadcaster",
-        "Career Adviser",
-        "Chief Executive Officer",
-        "Chief Financial Officer",
-        "Chief Marketing Officer",
-        "Chief Technical Officer",
-        "Clerk",
-        "Community Manager",
-        "Country Manager",
-        "Customer Service Representative",
-        "Data Analyst",
-        "Database Administrator",
-        "Dentist",
-        "Digital Marketer",
-        "Doctor",
-        "Engineer",
-        "Events Manager",
-        "Financial Adviser",
-        "Food Scientist",
-        "Graphic Designer",
-        "Gym Instructor",
-        "Happiness Engineer",
-        "Health and Safety Inspector",
-        "Human Resource Officer/Manager",
-        "Interpreter",
-        "Investment Banker",
-        "Journalist",
-        "Kitchen Assistant",
-        "Legal Practitioner",
-        "Lecture",
-        "Logistics Manager",
-        "Management Consultant",
-        "Market Research Executive",
-        "Marketing Manager",
-        "Nurse",
-        "Office Manager",
-        "People Operations Manager",
-        "Personal Assistant",
-        "Photographer",
-        "Procurement Manager",
-        "Product Designer",
-        "Product Manager",
-        "Project Manager",
-        "Public Relations Officer",
-        "Reporter",
-        "Researcher",
-        "Social Worker",
-        "Surveyor",
-        "Systems Analyst",
-        "Teacher",
-        "Tour Guide",
-        "Travel Agency Manager",
-        "TV or Radio Presenter",
-        "UX Designer",
-        "Venture Capitalist",
-        "Waiter",
-        "Web Developer",
-        "Wellness Curator",
-        "Writer",
-        "Zoologist",
-      ],
     };
-  },
-  // watch: {
-  //   getUserProfile() {
-  //     this.form;
-  //   },
-  // },
-  mounted() {
-    console.log(store.authProfile);
-    let { name, email, role } =
-      store.authProfile;
-    this.form.email = email;
-    this.form.company_role = role != null ? role.charAt(0).toUpperCase() + role.slice(1) : "";
-    this.form.first_name = name.split(" ")[0] != null ? name.split(" ")[0] : "";
-    this.form.last_name = name.split(" ")[1] != null ? name.split(" ")[1] : "";
   },
   computed: {
     location() {
@@ -186,6 +114,24 @@ export default {
         this.form.company_role === ""
       );
     },
+  },
+  // watch: {
+  //   getUserProfile() {
+  //     this.form;
+  //   },
+  // },
+  mounted() {
+    console.log(store.authProfile);
+    let { first_name, last_name, email, phone_no, role, school_name, school_address } =
+      store.authProfile;
+    this.form.email = email;
+    this.form.first_name = first_name;
+    this.form.last_name = last_name;
+    this.form.role = role || "";
+    this.form.phone_no = phone_no || "";
+    this.form.school_name = school_name || "";
+    this.form.school_address = school_address || "";
+    console.log(this.form);
   },
   created() {
     getCountries().then((response) => {
@@ -250,7 +196,7 @@ export default {
     //       .catch();
     //   },
     updateProfile() {
-      this.$refs.form_profile.validate((valid) => {
+      this.$refs.form_profile.validate(async (valid) => {
         if (!valid) {
           return;
         }
@@ -258,27 +204,41 @@ export default {
         let profile_details = {
           first_name: this.form.first_name,
           last_name: this.form.last_name,
-          company_role: this.form.company_role,
+          phone_no: this.form.phone_no,
+          school_name: this.form.school_name,
+          school_address: this.form.school_address,
         };
+        if(this.form.role !== 'school'){
+          delete profile_details.school_name
+          delete profile_details.school_address
+        }
         console.log(profile_details);
-        updateAdminProfile(profile_details)
-          .then((response) => {
-            if (response.data.status) {
-              this.updating = false;
-              this.$message.success("Changes Saved");
-              localStorage.setItem(
-                "books-for-all-user",
-                JSON.stringify(response.data.data),
-              );
-              store.$patch({ user: response.data.data });
-              this.$emit("company");
-            }
-          })
-          .catch((error) => {
-            console.log(error);
-            this.updating = false;
-            this.$message.success("Something went wrong");
-          });
+        try {
+          await store.updateProfile({ ...this.form })
+          this.updating = false;
+          this.$message.success("Changes Saved");
+        } catch {
+          this.updating = false;
+          this.$message.error("Something went wrong");
+        }
+        // updateAdminProfile(profile_details)
+        //   .then((response) => {
+        //     if (response.data.status) {
+        //       this.updating = false;
+        //       this.$message.success("Changes Saved");
+        //       localStorage.setItem(
+        //         "books-for-all-user",
+        //         JSON.stringify(response.data.data),
+        //       );
+        //       store.$patch({ user: response.data.data });
+        //       this.$emit("company");
+        //     }
+        //   })
+        //   .catch((error) => {
+        //     console.log(error);
+        //     this.updating = false;
+        //     this.$message.error("Something went wrong");
+        //   });
       });
     },
   },

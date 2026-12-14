@@ -1,7 +1,7 @@
 import { acceptHMRUpdate, defineStore } from "pinia";
 
 import type { User, AuthCredentials, SignUpForm } from "@/types";
-import { registerUser, createProfileRequest, loginUser, logOutUser, getUserProfileRequest} from "@/requests/auth";
+import { registerUser, createProfileRequest, loginUser, logOutUser, getUserProfileRequest, updateProfileRequest} from "@/requests/auth";
 import { getCompanyInfo } from "@/requests/onboarding";
 import { CompanyInfoInterface } from "@/types";
 
@@ -82,6 +82,7 @@ export const useAuthStore = defineStore("auth",{
         const data = response.user;
         this.authUser = data;
         const profile = await getUserProfileRequest(data.uid)
+        profile.email = data.email
         console.log(profile);
         this.profileUser = profile
         return response
@@ -103,6 +104,21 @@ export const useAuthStore = defineStore("auth",{
         throw error;
       }
     },
+    async updateProfile(
+      payload: any
+    ) {
+      
+      try {
+        await updateProfileRequest(this.authUser.uid, payload)
+
+        this.profileUser = {
+          ...this.profileUser,
+          ...payload
+        } 
+      } catch (error) {
+        console.error("Error updating profile:", error);
+        throw error
+    }},
     getCompanyInfo(id: any) {
       return new Promise((resolve, reject) => {
         getCompanyInfo(id)

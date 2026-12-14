@@ -77,6 +77,22 @@
             <el-form-item class="" label="Phone number" prop="phone_no">
               <el-input type="text" v-model="form.phone_no" />
             </el-form-item>
+            <el-form-item
+              v-if="form.role === 'school'"
+              class=""
+              label="Name of School"
+              prop="school_name"
+            >
+              <el-input type="text" v-model="form.school_name" />
+            </el-form-item>
+            <el-form-item
+              v-if="form.role === 'school'"
+              class=""
+              label="School's Address"
+              prop="school_address"
+            >
+              <el-input type="text" v-model="form.school_address" />
+            </el-form-item>
           </el-form>
           <div class="actions">
             <el-button
@@ -121,6 +137,8 @@ const form = reactive<SignUpForm>({
   password: '',
   role: '',
   phone_no: '',
+  school_name: '',
+  school_address: '',
 })
 const rules = reactive<FormRules<SignUpForm>>({
   first_name: [
@@ -171,6 +189,20 @@ const rules = reactive<FormRules<SignUpForm>>({
       trigger: 'change',
     },
   ],
+  school_name: [
+    {
+      required: true,
+      message: 'School name is required',
+      trigger: 'change',
+    },
+  ],
+  school_address: [
+    {
+      required: true,
+      message: 'School address is required',
+      trigger: 'change',
+    },
+  ],
 })
 const disableRegister = computed(() => {
   return (
@@ -179,7 +211,9 @@ const disableRegister = computed(() => {
     form.first_name === '' ||
     form.last_name === '' ||
     form.role === '' ||
-    form.phone_no === ''
+    form.phone_no === '' ||
+    (form.role === 'school' && form.school_name === '') ||
+    (form.role === 'school' && form.school_address === '')
   )
 })
 const register = async (formEl: FormInstance | undefined) => {
@@ -192,12 +226,27 @@ const register = async (formEl: FormInstance | undefined) => {
       email: form.email,
       password: form.password,
     }
-    const profilePayload = {
+    let profilePayload: {
+      first_name: string
+      last_name: string
+      role: string
+      phone_no: string
+      school_name?: string
+      school_address?: string
+    } = {
       first_name: form.first_name,
       last_name: form.last_name,
       role: form.role,
       phone_no: form.phone_no,
     }
+    if (form.role === 'school') {
+      profilePayload = {
+        ...profilePayload,
+        school_name: form.school_name,
+        school_address: form.school_address,
+      }
+    }
+
     const response = await store.register(registerPayload)
     await store.createProfile({
       uid: response.user.uid,

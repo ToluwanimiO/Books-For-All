@@ -18,7 +18,7 @@ export function getAllSchools() {
 }
 
 // new start
-import {login, register, createUserData, logOut, getUserProfile} from "@/services/firebase"
+import {login, register, createUserData, logOut, getUserProfile, updateUserProfile } from "@/services/firebase"
 import { AuthCredentials } from "@/types";
 
 export const registerUser =  (payload:AuthCredentials) => register(payload)
@@ -30,4 +30,10 @@ export const createProfileRequest = async (payload:any)=>{
 }
 export const getUserProfileRequest = async (uid:any) => {
   return await getUserProfile(uid)
+}
+export const updateProfileRequest = (
+  uid: string,
+  payload: any
+) => {
+  return updateUserProfile(uid, payload)
 }

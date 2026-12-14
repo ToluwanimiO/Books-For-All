@@ -284,12 +284,12 @@ watch(
       }
 
       &.is-active {
-        color: #ffffff;
-        background: var(--eden-green-primary);
+        color: black;
+        background: var(--el-color-primary);
         transition: all 0.25s ease-in-out;
 
         i {
-          color: #ffffff !important;
+          color: black !important;
           transition: color 0.25s ease-in-out;
         }
       }
@@ -299,11 +299,11 @@ watch(
       }
 
       &:hover:not(.is-active) {
-        background: #bdeecd60;
-        color: var(--eden-green-primary);
+        background: #eee9bd60;
+        color: var(--el-color-primary-dark-2);
 
         i {
-          color: var(--eden-green-primary);
+          color: var(--el-color-primary-dark-2);
         }
       }
     }

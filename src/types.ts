@@ -46,6 +46,8 @@ export interface SignUpForm {
   password: string,
   role: string,
   phone_no: string,
+  school_name?: string,
+  school_address?: string,
 }
 
 export interface User {

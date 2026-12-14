@@ -7,11 +7,24 @@ import {
   query,
   where,
   getDocs,
+  updateDoc,
+  serverTimestamp 
 } from 'firebase/firestore'
 
 export const createUserData = async (uid: string, data: any) => {
   const userRef = doc(db, 'users', uid)
   await setDoc(userRef, data, { merge: true })
+}
+export const updateUserProfile = (
+  uid: string,
+  payload: any
+) => {
+  const userRef = doc(db, "users", uid)
+
+  return updateDoc(userRef, {
+    ...payload,
+    updated_at: serverTimestamp()
+  })
 }
 export const getUserProfile = async (uid: string) => {
   const docRef = doc(db, 'users', uid)
